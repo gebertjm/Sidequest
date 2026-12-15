@@ -1,0 +1,35 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "sidequest",
+  "account_id": "0bc166c8bee5a27f7305372022f21e1c",
+  "main": "src/worker.ts",
+  "build": { "command": "npm run build" },
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS",
+    "run_worker_first": true,
+    "not_found_handling": "single-page-application",
+  },
+  "compatibility_date": "2026-11-01",
+  "ai": { "binding": "AI" },
+  "d1_databases": [],
+  "vars": {
+    "AI_GENERATION_ENABLED": "false",
+    "WORKERS_FREE_PLAN_CONFIRMED": "false",
+  },
+  "env": {
+    "preview": {
+      "vars": {
+        "AI_GENERATION_ENABLED": "false",
+        "WORKERS_FREE_PLAN_CONFIRMED": "false",
+      },
+      "d1_databases": [],
+    },
+  },
+  // This repository targets the owner's new Cloudflare account.
+  // Configure its own IMAGE_DB binding and Access secrets before enabling AI.
+  // The old account's database ID and Workers Free confirmation do not transfer.
+  // Keep Preview disabled and disable production AI if the account plan changes.
+  // Merely compiling these bindings never invokes AI. Do not run local AI
+  // inference: Workers AI bindings use the real account, even during dev.
+}

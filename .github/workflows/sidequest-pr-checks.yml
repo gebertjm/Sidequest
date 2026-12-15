@@ -1,0 +1,90 @@
+name: Sidequest PR checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sidequest-pr-checks-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  WRANGLER_SEND_METRICS: 'false'
+
+jobs:
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: sidequest-pr-build
+          path: |
+            dist/
+            .worker-build/worker.js
+          include-hidden-files: true
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 1
+
+  syntax:
+    name: PWA JavaScript syntax
+    runs-on: ubuntu-slim
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+      - name: Parse tracked JavaScript
+        run: git ls-files -z -- '*.js' '*.mjs' '*.cjs' | xargs -0 -r -n 1 node --check --
+
+  browser:
+    name: PWA offline and Worker preview
+    needs: checks
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444 # v5
+        with:
+          node-version: '24'
+          cache: npm
+      - run: npm ci
+      - run: npx --no-install playwright install --with-deps chromium
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
+        with:
+          name: sidequest-pr-build
+      - name: Verify the local Worker and run offline browser tests
+        run: |
+          # Both ends of the virtual link stay inside the isolated test network.
+          sudo --preserve-env=HOME,CI unshare --net -- bash -ec '
+            ip link set dev lo up
+            ip link add fixture0 type veth peer name fixture1
+            ip addr add 192.0.2.1/32 dev fixture0
+            ip link set dev fixture0 up
+            ip link set dev fixture1 up
+            exec setpriv --reuid "$SUDO_UID" --regid "$SUDO_GID" --init-groups -- \
+              env "PATH=$1" bash -ec "$2"
+          ' bash "$PATH" '
+            npm run test:worker-preview
+            npm run test:e2e
+          '
