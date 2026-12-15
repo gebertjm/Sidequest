@@ -1,0 +1,15 @@
+node_modules/
+.certs/
+artifacts/
+.DS_Store
+*.pem
+*.key
+dist/
+.wrangler/
+.pages-functions-build/
+.worker-build/
+playwright-report/
+test-results/
+.dev.vars*
+.env*
+!.env.example
