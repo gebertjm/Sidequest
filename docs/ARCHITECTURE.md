@@ -1,8 +1,9 @@
 # Architecture and failure behavior
 
 For the proposed Tiny Village game, see the separate
-[game architecture decisions](tiny-village/ARCHITECTURE.md). They describe future
-client-only work; the production image request and storage contracts below
+[game architecture decisions](tiny-village/ARCHITECTURE.md) and
+[implemented phase 2 foundation](tiny-village/PHASE_2_IMPLEMENTATION.md).
+The production image request and storage contracts below
 remain the current application architecture.
 
 ## Request lifecycle
