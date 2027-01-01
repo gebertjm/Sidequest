@@ -8,6 +8,14 @@ Desktop touch emulation and paint timings do not replace those measurements.
 
 ## Delivered behavior
 
+| Before restoration | Flourishing |
+| --- | --- |
+| ![The same village before restoration](art/before.png) | ![The same village with restored roofs, gardens and lanterns](art/flourishing.png) |
+
+These are Linux browser captures at a phone-sized viewport, not captures from
+the named physical reference devices. The [higher-density view](art/phone.png)
+is also retained for inspection.
+
 The village now uses an isolated Canvas 2D renderer with shared PNG atlases,
 depth sorting, silhouette picking and viewport culling. React owns all menus,
 selection controls and discoveries. Four ambient residents walk through the
@@ -82,7 +90,27 @@ submission time; JS heap is not total process/GPU memory. The benchmark is the
 phase-3 renderer workload, not the later journal/expedition/campaign interaction
 script. Headless WebGL results do not establish real-device GPU performance.
 
-Canvas is the initial implementation and renderer choice is provisional pending
+The [raw Linux comparison receipt](benchmarks/linux-opening.json) records
+Chromium **156.0.8078.79**, Node **24.22.3**, a **390 × 844** viewport, **1.5 DPR**
+and the **390 × 500** benchmark canvas. It measured source commit
+`13a41e4491357f5cabbeb7a49d3fc8a782840490`; source hashes were checked again
+after collection. Neither renderer ran alongside another local browser test.
+
+| Adapter | Median paint Hz, segments 1 / 2 / 3 | p95 callback interval, ms | p95 CPU paint submission, ms |
+| --- | --- | --- | --- |
+| Canvas 2D | 30.03 / 30.03 / 30.03 | 33.4 / 33.4 / 33.4 | 0.90 |
+| PixiJS WebGL | 14.99 / 14.99 / 12.00 | 133.3 / 116.7 / 116.7 | 1.60 |
+
+The production Canvas path is favored by this local comparison and has no
+production renderer dependency. Headless WebGL behavior is environment-specific;
+these results do not establish that PixiJS is slower on physical mobile GPUs.
+The raw receipt includes every scheduling interval and paint cost, plus heap
+samples before/after/settled. Those heap samples are **not** process-memory or
+teardown-memory acceptance evidence. Both adapters use an 8,912,896-byte atlas
+estimate and a 1,755,000-byte backing-store estimate for this benchmark canvas;
+additional renderer/platform allocations are not measured by those estimates.
+
+Canvas remains the initial implementation and renderer choice is provisional pending
 physical A–C results. Keep the adapter/scene boundary so a measured future
 change does not alter saves or React interactions. The local comparison receipt
 must identify its environment and limitations instead of marking mobile gates
@@ -103,9 +131,45 @@ No physical devices or platform memory tools were connected in this Cloud
 environment. Do not close issue #5, alter budgets or describe mobile support as
 certified because automated functional tests pass.
 
+Record each real-device receipt using this table and attach the source traces:
+
+| Field | Required record |
+| --- | --- |
+| Build / fixture | Commit, `tv-opening-v1`, scene appearance, selected place |
+| Device / browser | Exact hardware, OS build, browser build, viewport, browser/Home Screen mode |
+| Conditions | Power/thermal state, reduced effects/motion, pixel ratio and network profile |
+| Presented frames | Three 60-second sample medians/p95/p99 after 10-second warmup; trace/tool version |
+| Process memory | Shell baseline, game peak, measurement method and which GPU allocations it includes |
+| Teardown | Ten enter/exit cycles; settled drift after 10 seconds, with method and raw values |
+| Assets / latency | Transfer, decoded estimate, entry/save/input latency with definitions from PERFORMANCE.md |
+| Outcome | Pass/fail/unmeasured per gate; limitations and reviewer |
+
 ## Validation receipt
 
 Local unit/build/browser results, original restoration captures, comparison
 measurements and independent review are attached to the completing PR/issue.
 The checklist distinguishes implemented functional behavior from the remaining
 physical presentation, process-memory and teardown-memory measurements.
+
+- Unit/production checks: **58 tests**, TypeScript/Vite and Worker dry-run
+  bundle passed. Local Worker preview passed with no live bindings.
+- Browser coverage: the existing 14 flows plus five renderer flows. All 19
+  passed in GitHub CI; the renderer file also passed a final local five-test run.
+  Those cover pointer/keyboard, emulated touch in both orientations, reduced
+  motion, context loss/retry, missing atlas fallback and ten enter/exit cycles.
+- Teardown instrumentation found zero outstanding decoded bitmaps, scheduled
+  animation frames, canvas listeners and resize observations after each exit.
+  This checks owned resources, not the separate memory-drift budget.
+- Atlas PNG transfer totals **1,005,628 bytes**; maximum atlas dimension is
+  2048. Game code/CSS stay separate from the studio entry; no PixiJS code is
+  imported into the production game.
+- Independent code review identified the need to clear ready state after live
+  context loss. It was corrected and tested; follow-up found no blocking code
+  issues and reiterated the outstanding physical profiling gate.
+- Restoration/phone captures were visually inspected; source PNG dimensions,
+  frame bounds, pivots, source hashes and local documentation links are checked.
+
+Unmeasured: physical A–C timing and touch behavior, compositor-presented frame
+intervals, total process/GPU peak, settled teardown drift, and full later-game
+interaction latency. **Issue #5 must remain open.** These are recorded gaps,
+not passed gates, waived requirements or a mobile-performance certification.
