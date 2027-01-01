@@ -5,6 +5,8 @@ in the [delivery roadmap #2](https://github.com/gebertjm/Sidequest/issues/2).
 Status: phase 1 accepted by the owner and merged in PR #14. The
 [phase 2 foundation](tiny-village/PHASE_2_IMPLEMENTATION.md) implements game entry,
 local saves and first discoveries; the remaining systems are future work.
+The [phase 3 renderer](tiny-village/PHASE_3_IMPLEMENTATION.md) adds the reusable
+visual scene; its physical-device acceptance gate remains open.
 Numerical tuning below is an initial hypothesis, not playtest data.
 
 | Companion | Purpose |

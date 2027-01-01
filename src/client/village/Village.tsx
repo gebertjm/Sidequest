@@ -11,83 +11,7 @@ import { landmarks } from "./content";
 import type { VillageSave } from "./model";
 import { villageSession as session } from "./session";
 import "./village.css";
-
-function VillageScene({ discoveries }: { discoveries: string[] }) {
-  return (
-    <svg
-      className="village-scene"
-      role="img"
-      aria-labelledby="village-scene-title"
-      viewBox="0 0 800 380"
-    >
-      <title id="village-scene-title">
-        Merewick: a cottage, river landing and lantern square. Use the place
-        list below to explore.
-      </title>
-      <defs>
-        <linearGradient id="village-dusk" x2="0" y2="1">
-          <stop stopColor="#34515b" />
-          <stop offset="1" stopColor="#183540" />
-        </linearGradient>
-        <radialGradient id="village-warm">
-          <stop stopColor="#f2be69" stopOpacity=".5" />
-          <stop offset="1" stopColor="#f2be69" stopOpacity="0" />
-        </radialGradient>
-      </defs>
-      <path fill="url(#village-dusk)" d="M0 0h800v380H0z" />
-      <circle cx="681" cy="69" r="26" fill="#e6dcc0" opacity=".8" />
-      <path
-        d="m0 194 128-65 115 54 133-66 166 86 124-56 134 68v159H0Z"
-        fill="#3c5b50"
-      />
-      <path d="M0 275q155-66 310 7t490-6v104H0Z" fill="#597f83" />
-      <path
-        d="M0 298q155-66 310 7t490-6"
-        fill="none"
-        stroke="#a4c0b4"
-        strokeWidth="3"
-        opacity=".35"
-      />
-      <path d="m65 242 287-133 304 145-278 109Z" fill="#718467" />
-      <path d="m282 281 65-37 138 64-53 27Z" fill="#c9ba94" opacity=".8" />
-      <path d="m118 190 102 53v72l-102-52Z" fill="#d7c5a2" />
-      <path d="m220 243 92-46v70l-92 48Z" fill="#ab9a7b" />
-      <path d="m96 191 89-100 128 60-93 98Z" fill="#ac6d52" />
-      <path d="m220 249 93-98 24 48-25 12Z" fill="#795644" />
-      <path
-        d="m144 161 70 33m-43-63 68 33"
-        stroke="#714f43"
-        strokeWidth="4"
-        opacity=".6"
-      />
-      <path d="m157 234 30 15v48l-30-15Z" fill="#594d41" />
-      {discoveries.includes("cottage") && (
-        <ellipse cx="270" cy="260" rx="77" ry="59" fill="url(#village-warm)" />
-      )}
-      <path
-        d="m246 243 34-17v30l-34 17Z"
-        fill={discoveries.includes("cottage") ? "#f2be69" : "#43564f"}
-      />
-      <path d="m503 262 116 54-42 22-117-54Z" fill="#92735a" />
-      <path d="m492 279 90 42m-64-57 90 42" stroke="#665546" strokeWidth="3" />
-      <path d="M493 289v28m109-2v27" stroke="#665546" strokeWidth="7" />
-      <path d="M423 244v-94" stroke="#84634e" strokeWidth="7" />
-      {discoveries.includes("lantern-square") && (
-        <circle cx="423" cy="163" r="53" fill="url(#village-warm)" />
-      )}
-      <path
-        d="m411 146 12-8 12 8v27l-12 7-12-7Z"
-        fill={discoveries.includes("lantern-square") ? "#e9ba72" : "#ae9d76"}
-      />
-      <g fill="#a6b68b">
-        <ellipse cx="93" cy="252" rx="18" ry="8" />
-        <ellipse cx="344" cy="193" rx="19" ry="9" />
-        <ellipse cx="571" cy="255" rx="25" ry="9" />
-      </g>
-      <path d="M726 153v-45l13-14 13 14v45" fill="#b3b49d" opacity=".55" />
-    </svg>
-  );
-}
+import { VillageView } from "./view/VillageView";
 
 export default function Village() {
   const state = useSyncExternalStore(session.subscribe, session.getSnapshot);
@@ -285,13 +209,9 @@ export default function Village() {
         <>
           <div className="village-heading">
             <h2>{save.state.name}</h2>
-            <span className="village-saved">
-              Saved on this device
-            </span>
+            <span className="village-saved">Saved on this device</span>
           </div>
-          <VillageScene
-            discoveries={save.state.discoveries.map((item) => item.id)}
-          />
+          <VillageView />
           <p className="field-help">
             An early glimpse of Lanternfall. For now, explore its quiet places
             and keep a backup of your discoveries.

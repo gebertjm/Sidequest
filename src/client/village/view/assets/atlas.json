@@ -1,0 +1,337 @@
+{
+  "version": 1,
+  "authoring": "Original procedural SVG; no third-party art",
+  "rasterizer": "156.0.8078.79",
+  "sources": {
+    "buildings": "f705102a353686d9208deeca533128d47b4461130d2b15f7ddb5f6b7a42b0344",
+    "terrain": "53808e380c467024310a8c5850bc335e1654d6387fee5837012f10ca75d45b97",
+    "characters": "697625b32a3baf54e1290d1be5a8e01a4121dbcd0e83bfd05632580e34f8b679"
+  },
+  "atlases": {
+    "buildings": [2048, 768],
+    "terrain": [2048, 256],
+    "characters": [512, 256]
+  },
+  "frames": {
+    "cottage.damaged": {
+      "atlas": "buildings",
+      "rect": [0, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "storehouse.damaged": {
+      "atlas": "buildings",
+      "rect": [256, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "workshop.damaged": {
+      "atlas": "buildings",
+      "rect": [512, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "garden.damaged": {
+      "atlas": "buildings",
+      "rect": [768, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "mill.damaged": {
+      "atlas": "buildings",
+      "rect": [1024, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "bakery.damaged": {
+      "atlas": "buildings",
+      "rect": [1280, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "landing.damaged": {
+      "atlas": "buildings",
+      "rect": [1536, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "lantern-square.damaged": {
+      "atlas": "buildings",
+      "rect": [1792, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "cottage.repaired": {
+      "atlas": "buildings",
+      "rect": [0, 256, 256, 256],
+      "pivot": [128, 212]
+    },
+    "storehouse.repaired": {
+      "atlas": "buildings",
+      "rect": [256, 256, 256, 256],
+      "pivot": [128, 212]
+    },
+    "workshop.repaired": {
+      "atlas": "buildings",
+      "rect": [512, 256, 256, 256],
+      "pivot": [128, 212]
+    },
+    "garden.repaired": {
+      "atlas": "buildings",
+      "rect": [768, 256, 256, 256],
+      "pivot": [128, 212]
+    },
+    "mill.repaired": {
+      "atlas": "buildings",
+      "rect": [1024, 256, 256, 256],
+      "pivot": [128, 212]
+    },
+    "bakery.repaired": {
+      "atlas": "buildings",
+      "rect": [1280, 256, 256, 256],
+      "pivot": [128, 212]
+    },
+    "landing.repaired": {
+      "atlas": "buildings",
+      "rect": [1536, 256, 256, 256],
+      "pivot": [128, 212]
+    },
+    "lantern-square.repaired": {
+      "atlas": "buildings",
+      "rect": [1792, 256, 256, 256],
+      "pivot": [128, 212]
+    },
+    "cottage.flourishing": {
+      "atlas": "buildings",
+      "rect": [0, 512, 256, 256],
+      "pivot": [128, 212]
+    },
+    "storehouse.flourishing": {
+      "atlas": "buildings",
+      "rect": [256, 512, 256, 256],
+      "pivot": [128, 212]
+    },
+    "workshop.flourishing": {
+      "atlas": "buildings",
+      "rect": [512, 512, 256, 256],
+      "pivot": [128, 212]
+    },
+    "garden.flourishing": {
+      "atlas": "buildings",
+      "rect": [768, 512, 256, 256],
+      "pivot": [128, 212]
+    },
+    "mill.flourishing": {
+      "atlas": "buildings",
+      "rect": [1024, 512, 256, 256],
+      "pivot": [128, 212]
+    },
+    "bakery.flourishing": {
+      "atlas": "buildings",
+      "rect": [1280, 512, 256, 256],
+      "pivot": [128, 212]
+    },
+    "landing.flourishing": {
+      "atlas": "buildings",
+      "rect": [1536, 512, 256, 256],
+      "pivot": [128, 212]
+    },
+    "lantern-square.flourishing": {
+      "atlas": "buildings",
+      "rect": [1792, 512, 256, 256],
+      "pivot": [128, 212]
+    },
+    "grass": {
+      "atlas": "terrain",
+      "rect": [0, 0, 256, 256],
+      "pivot": [128, 160]
+    },
+    "path": {
+      "atlas": "terrain",
+      "rect": [256, 0, 256, 256],
+      "pivot": [128, 160]
+    },
+    "water": {
+      "atlas": "terrain",
+      "rect": [512, 0, 256, 256],
+      "pivot": [128, 160]
+    },
+    "tree": {
+      "atlas": "terrain",
+      "rect": [768, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "shrub": {
+      "atlas": "terrain",
+      "rect": [1024, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "glow": {
+      "atlas": "terrain",
+      "rect": [1280, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "boat": {
+      "atlas": "terrain",
+      "rect": [1536, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "flowers": {
+      "atlas": "terrain",
+      "rect": [1792, 0, 256, 256],
+      "pivot": [128, 212]
+    },
+    "resident.0.0": {
+      "atlas": "characters",
+      "rect": [0, 0, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.0.1": {
+      "atlas": "characters",
+      "rect": [64, 0, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.0.2": {
+      "atlas": "characters",
+      "rect": [128, 0, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.0.3": {
+      "atlas": "characters",
+      "rect": [192, 0, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.0.4": {
+      "atlas": "characters",
+      "rect": [256, 0, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.0.5": {
+      "atlas": "characters",
+      "rect": [320, 0, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.0.6": {
+      "atlas": "characters",
+      "rect": [384, 0, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.0.7": {
+      "atlas": "characters",
+      "rect": [448, 0, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.1.0": {
+      "atlas": "characters",
+      "rect": [0, 64, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.1.1": {
+      "atlas": "characters",
+      "rect": [64, 64, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.1.2": {
+      "atlas": "characters",
+      "rect": [128, 64, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.1.3": {
+      "atlas": "characters",
+      "rect": [192, 64, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.1.4": {
+      "atlas": "characters",
+      "rect": [256, 64, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.1.5": {
+      "atlas": "characters",
+      "rect": [320, 64, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.1.6": {
+      "atlas": "characters",
+      "rect": [384, 64, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.1.7": {
+      "atlas": "characters",
+      "rect": [448, 64, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.2.0": {
+      "atlas": "characters",
+      "rect": [0, 128, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.2.1": {
+      "atlas": "characters",
+      "rect": [64, 128, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.2.2": {
+      "atlas": "characters",
+      "rect": [128, 128, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.2.3": {
+      "atlas": "characters",
+      "rect": [192, 128, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.2.4": {
+      "atlas": "characters",
+      "rect": [256, 128, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.2.5": {
+      "atlas": "characters",
+      "rect": [320, 128, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.2.6": {
+      "atlas": "characters",
+      "rect": [384, 128, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.2.7": {
+      "atlas": "characters",
+      "rect": [448, 128, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.3.0": {
+      "atlas": "characters",
+      "rect": [0, 192, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.3.1": {
+      "atlas": "characters",
+      "rect": [64, 192, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.3.2": {
+      "atlas": "characters",
+      "rect": [128, 192, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.3.3": {
+      "atlas": "characters",
+      "rect": [192, 192, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.3.4": {
+      "atlas": "characters",
+      "rect": [256, 192, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.3.5": {
+      "atlas": "characters",
+      "rect": [320, 192, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.3.6": {
+      "atlas": "characters",
+      "rect": [384, 192, 64, 64],
+      "pivot": [32, 56]
+    },
+    "resident.3.7": {
+      "atlas": "characters",
+      "rect": [448, 192, 64, 64],
+      "pivot": [32, 56]
+    }
+  }
+}
