@@ -20,6 +20,11 @@ People are the default focus, with adult age, presentation, body type, skin tone
 
 ## Develop and verify
 
+Tiny Village: Lanternfall is planned as an offline village-building adventure
+inside Sidequest. Start with the [game design and phase roadmap](docs/TINY_VILLAGE_DESIGN.md)
+for the story, opening content, visual targets, architecture and performance
+budgets. These are design specifications; the game is not implemented yet.
+
 Use **Node.js 24** and npm. Tests/builds need no Cloudflare credentials.
 
 ```sh

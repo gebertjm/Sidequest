@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1060" viewBox="0 0 1440 1060" role="img" aria-labelledby="title desc">
+  <title id="title">Lanternfall: original visual direction board</title>
+  <desc id="desc">Three isometric cottage studies show damaged, repaired and flourishing states. Below them are an original material palette, a simplified phone interaction layout and notes about lighting and lived-in detail. This is a schematic design reference, not final game art.</desc>
+  <defs>
+    <linearGradient id="dusk" x2="0" y2="1">
+      <stop stop-color="#344E55"/>
+      <stop offset="1" stop-color="#223E4A"/>
+    </linearGradient>
+    <radialGradient id="glow">
+      <stop stop-color="#F2BE69" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#F2BE69" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="paper" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" seed="11" result="grain"/>
+      <feBlend in="SourceGraphic" in2="grain" mode="soft-light"/>
+    </filter>
+    <g id="cottage">
+      <ellipse cx="0" cy="80" rx="132" ry="33" fill="#142D35" opacity=".35"/>
+      <path d="M-144 60 0-12 144 60 0 132Z" fill="#526C54"/>
+      <path d="M-144 60 0 132 144 60 144 73 0 145-144 73Z" fill="#415747"/>
+      <path d="M-76-24 8-67 88-23 4 20Z" fill="#715B4A"/>
+      <path d="M-76-24 4 20 4 106-76 63Z" fill="var(--wall, #C4BA9F)"/>
+      <path d="M4 20 88-23 88 63 4 106Z" fill="var(--side, #A79B80)"/>
+      <path d="M-97-24-20-107 70-65-6 22Z" fill="var(--roof, #AA6750)"/>
+      <path d="M-6 22 70-65 108-26 88-15Z" fill="var(--roof-side, #835140)"/>
+      <path d="M-97-24-6 22 108-26" fill="none" stroke="#594D40" stroke-width="7" stroke-linejoin="round"/>
+      <path d="M-19-104 70-63" stroke="#CB9870" stroke-width="5"/>
+      <path d="M-53-68 29-29M-77-44 7-4" stroke="#705047" stroke-width="3" opacity=".5"/>
+      <path d="M-72-17-72 63M4 25 4 104M83-15 83 64" stroke="#84634E" stroke-width="6"/>
+      <path d="M-30 37-7 49-7 96-30 84Z" fill="#594C40"/>
+      <path d="M28 31 58 16 58 48 28 63Z" fill="var(--window, #F2BE69)" stroke="#735B47" stroke-width="5"/>
+      <path d="M43 25 43 56M29 47 57 32" stroke="#735B47" stroke-width="3"/>
+      <path d="M-47-82-47-126-28-136-13-128-13-105" fill="#84634E"/>
+      <path d="M-47-126-28-136-13-128-32-118Z" fill="#A78F73"/>
+      <path d="M-23 99 4 113 24 103 0 90Z" fill="#C1B59A"/>
+    </g>
+    <style>
+      text{font-family:system-ui,-apple-system,sans-serif;fill:#243B40}
+      .eyebrow{font-size:13px;letter-spacing:3px;font-weight:700}
+      .body{font-size:17px}
+      .note{font-size:15px}
+      .state{font-size:24px;font-weight:650}
+      .label{font-size:15px;font-weight:650}
+    </style>
+  </defs>
+  <path fill="#F6F0E3" d="M0 0H1440V1060H0Z"/>
+  <text x="54" y="54" class="eyebrow">TINY VILLAGE / PHASE 1 ORIGINAL REFERENCE</text>
+  <text x="50" y="114" font-family="Georgia,serif" font-size="54">A place worth coming home to.</text>
+  <text x="54" y="153" class="body">Lanternfall · restoration, warm light and small signs of a shared life</text>
+
+  <rect x="52" y="188" width="424" height="382" rx="18" fill="url(#dusk)"/>
+  <rect x="508" y="188" width="424" height="382" rx="18" fill="url(#dusk)"/>
+  <rect x="964" y="188" width="424" height="382" rx="18" fill="url(#dusk)"/>
+  <g transform="translate(264 377)" style="--wall:#A2A48D;--side:#7D8776;--roof:#6D766D;--roof-side:#52615D;--window:#2A4249">
+    <use href="#cottage"/>
+    <path d="M-42-87-16-73-46-39-68-50Z" fill="#344E55"/>
+    <path d="M-33 44-6 76M-32 59-6 91" stroke="#89765C" stroke-width="6"/>
+    <path d="M64 77 75 46 82 76M-97 75-89 52-81 82" fill="none" stroke="#7F9674" stroke-width="5"/>
+  </g>
+  <g transform="translate(720 377)">
+    <ellipse cx="44" cy="64" rx="94" ry="73" fill="url(#glow)"/>
+    <use href="#cottage"/>
+    <path d="M-45-81-20-69-45-42-69-53Z" fill="#C18A61" stroke="#E2B58B" stroke-width="2"/>
+    <path d="M-91 75-73 65-54 75-73 85Z" fill="#84634E"/>
+    <path d="M-81 61-63 51-45 61-63 71Z" fill="#A38460"/>
+  </g>
+  <g transform="translate(1176 377)" style="--wall:#DDD0B0;--side:#BCAE8C;--roof:#B67655">
+    <ellipse cx="44" cy="64" rx="104" ry="86" fill="url(#glow)"/>
+    <use href="#cottage"/>
+    <path d="M-68 59Q-88 27-58 8M-62 42-79 31M-66 24-49 18" fill="none" stroke="#88A479" stroke-width="6"/>
+    <g fill="#BFC699"><ellipse cx="-82" cy="31" rx="10" ry="5"/><ellipse cx="-49" cy="17" rx="11" ry="5"/></g>
+    <path d="M48 76 87 56 87 69 48 89Z" fill="#84634E"/>
+    <path d="M48 75 87 56" stroke="#A4B18A" stroke-width="11"/>
+    <g fill="#F2BE69"><circle cx="56" cy="68" r="4"/><circle cx="75" cy="60" r="4"/></g>
+    <path d="M-102 77-102 28M-102 32-79 20" stroke="#84634E" stroke-width="5"/>
+    <ellipse cx="-81" cy="32" rx="40" ry="40" fill="url(#glow)"/>
+    <path d="M-87 25-75 19-75 38-87 44Z" fill="#F2BE69"/>
+    <circle cx="-38" cy="93" r="8" fill="#B57955"/>
+    <path d="M-44 103-31 100-28 122-44 129Z" fill="#526C54"/>
+    <circle cx="-72" cy="103" r="8" fill="#D7AC84"/>
+    <path d="M-79 114-66 109-63 130-78 136Z" fill="#AA6750"/>
+  </g>
+  <text x="78" y="539" class="state" style="fill:#E4E2CD">01 / Damaged</text>
+  <text x="534" y="539" class="state" style="fill:#F6F0E3">02 / Repaired</text>
+  <text x="990" y="539" class="state" style="fill:#F6F0E3">03 / Flourishing</text>
+
+  <text x="54" y="619" class="eyebrow">MATERIALS + LIGHT</text>
+  <g transform="translate(54 642)">
+    <rect width="76" height="54" rx="8" fill="#223E4A"/>
+    <rect x="88" width="76" height="54" rx="8" fill="#526C54"/>
+    <rect x="176" width="76" height="54" rx="8" fill="#A4B18A"/>
+    <rect x="264" width="76" height="54" rx="8" fill="#DDD0B0"/>
+    <rect x="352" width="76" height="54" rx="8" fill="#84634E"/>
+    <rect x="440" width="76" height="54" rx="8" fill="#AA6750"/>
+    <rect x="528" width="76" height="54" rx="8" fill="#F2BE69"/>
+    <text y="80" class="note">River</text><text x="88" y="80" class="note">Moss</text>
+    <text x="176" y="80" class="note">Sage</text><text x="264" y="80" class="note">Plaster</text>
+    <text x="352" y="80" class="note">Timber</text><text x="440" y="80" class="note">Clay</text>
+    <text x="528" y="80" class="note">Lantern</text>
+  </g>
+  <text x="54" y="777" font-size="27" font-weight="650">Warmth comes from activity.</text>
+  <text x="54" y="815" class="body">A patched roof. A turning wheel. A meal shared outside.</text>
+  <text x="54" y="844" class="body">Use clear silhouettes before atmosphere; texture before effects.</text>
+  <text x="54" y="873" class="body">Keep the same anchor and footprint across restoration states.</text>
+  <text x="54" y="930" class="eyebrow">PRODUCTION TARGET</text>
+  <text x="54" y="963" class="body">Soft painted edges, restrained grain, consistent upper-left light.</text>
+  <text x="54" y="993" class="body">This schematic sets direction. Final sprite work follows in phase 3.</text>
+
+  <rect x="724" y="604" width="278" height="404" rx="28" fill="#243B40"/>
+  <rect x="736" y="618" width="254" height="376" rx="18" fill="#F6F0E3"/>
+  <text x="752" y="649" class="label">Merewick</text>
+  <text x="752" y="676" class="note">W 12 · S 8 · F 5 · G 2</text>
+  <rect x="748" y="692" width="230" height="140" rx="9" fill="#526C54"/>
+  <path d="M772 763 856 716 953 765 868 815Z" fill="#A4B18A"/>
+  <path d="M818 753 851 719 887 739 855 774Z" fill="#AA6750"/>
+  <path d="M818 753 855 774 855 797 818 775Z" fill="#DDD0B0"/>
+  <path d="M855 774 887 739 887 779 855 797Z" fill="#BCAE8C"/>
+  <rect x="748" y="843" width="230" height="137" rx="10" fill="#E9E0CC"/>
+  <text x="760" y="868" class="label">Restore the workshop</text>
+  <text x="760" y="892" class="note">A place for useful work.</text>
+  <text x="760" y="915" class="note">3 wood + 2 stone</text>
+  <rect x="760" y="928" width="206" height="42" rx="8" fill="#243B40"/>
+  <text x="863" y="955" text-anchor="middle" class="label" style="fill:#F6F0E3">Restore</text>
+  <text x="1036" y="631" class="eyebrow">PHONE HIERARCHY</text>
+  <text x="1036" y="676" class="body">A short resource strip.</text>
+  <text x="1036" y="709" class="body">A world you can read.</text>
+  <text x="1036" y="742" class="body">One clear next action.</text>
+  <path d="M1036 774H1368" stroke="#C7C6AD"/>
+  <text x="1036" y="815" class="body">Touch + keyboard parity</text>
+  <text x="1036" y="848" class="body">44 px minimum targets</text>
+  <text x="1036" y="881" class="body">Reduced-motion option</text>
+  <text x="1036" y="914" class="body">Readable DOM alternative</text>
+  <text x="1036" y="979" class="note">Original schematic · no external assets</text>
+</svg>

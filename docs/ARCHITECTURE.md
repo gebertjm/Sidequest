@@ -1,5 +1,10 @@
 # Architecture and failure behavior
 
+For the proposed Tiny Village game, see the separate
+[game architecture decisions](tiny-village/ARCHITECTURE.md). They describe future
+client-only work; the production image request and storage contracts below
+remain the current application architecture.
+
 ## Request lifecycle
 
 The UI persists a UUID and prompt in IndexedDB before POST `/api/images`. A synchronous lock suppresses double taps; inability to save the pending request prevents sending it. The Worker verifies the production origin, signed Access identity and email allowlist, then reads bounded JSON and validates the prompt. The provider/model/four steps are fixed server-side.
