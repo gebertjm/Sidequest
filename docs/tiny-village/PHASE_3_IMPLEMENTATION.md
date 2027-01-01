@@ -173,3 +173,24 @@ Unmeasured: physical A–C timing and touch behavior, compositor-presented frame
 intervals, total process/GPU peak, settled teardown drift, and full later-game
 interaction latency. **Issue #5 must remain open.** These are recorded gaps,
 not passed gates, waived requirements or a mobile-performance certification.
+
+## Correction after phone feedback: resident routes
+
+The owner provided phone screenshots and reported smooth drag/pinch interaction.
+The same screenshots exposed a real defect: circular ambient movement crossed
+building footprints. A regression reproduced entry into the bakery at 4,700 ms.
+This qualitative phone feedback does not establish the outstanding quantitative
+device timing or memory budgets.
+
+`view/layout.ts` now holds shared placements; the garden moves half a tile off
+the central junction. `view/walking.ts` precomputes connected quarter-tile lanes
+around ground-contact areas with foot clearance. Residents follow constant-speed
+continuous return trips between forecourts; road painting uses the same routes.
+Depth sorting remains intact for legitimate front/back perspective. The change
+does not modify saves, resources or the camera.
+
+Regression checks cover three minutes of all resident positions against artwork
+footprints, continuous route-segment clearance of at least a 7.5-world-pixel foot
+radius, connected paths, loop seams, movement and reduced-effects poses. The
+original 13a41e4 timing receipt predates this route correction and remains a
+historical baseline rather than a claim about the revised scene.

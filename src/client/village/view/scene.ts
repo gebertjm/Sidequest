@@ -1,16 +1,8 @@
 import { iso, inside, type Point } from "./camera";
 export type Appearance = "damaged" | "repaired" | "flourishing";
-export const BUILDINGS = [
-  { id: "cottage", name: "The cottage", tile: [1, 1] },
-  { id: "storehouse", name: "The storehouse", tile: [3, 0] },
-  { id: "workshop", name: "The workshop", tile: [0, 2] },
-  { id: "garden", name: "The garden", tile: [2, 2] },
-  { id: "mill", name: "The mill", tile: [4, 1] },
-  { id: "bakery", name: "The bakery", tile: [3, 3] },
-  { id: "landing", name: "The river landing", tile: [0, 4] },
-  { id: "lantern-square", name: "The lantern square", tile: [4, 4] },
-] as const;
-export type BuildingId = (typeof BUILDINGS)[number]["id"];
+import { BUILDINGS, buildingPosition, type BuildingId } from "./layout";
+export { BUILDINGS, buildingPosition, type BuildingId } from "./layout";
+import { residentPosition, STREET_TILES } from "./walking";
 export type Sprite = {
   key: string;
   x: number;
@@ -28,10 +20,6 @@ const HIT = [
   [130, 240],
   [24, 195],
 ];
-export function buildingPosition(id: BuildingId) {
-  const tile = BUILDINGS.find((b) => b.id === id)!.tile;
-  return iso(tile[0], tile[1]);
-}
 export function pickBuilding(point: Point): BuildingId | null {
   for (const building of [...BUILDINGS].sort(
     (a, b) => buildingPosition(b.id).y - buildingPosition(a.id).y,
@@ -75,7 +63,7 @@ export function sceneSprites(
       const at = iso(x, y),
         water = x < 0 || x > 4 || y < 0 || y > 4;
       ground.push({
-        key: water ? "water" : x === 2 || y === 2 ? "path" : "grass",
+        key: water ? "water" : STREET_TILES.has(`${x},${y}`) ? "path" : "grass",
         ...at,
         y: at.y + (water && !reduced ? Math.sin(time / 1400 + x + y) * 1.2 : 0),
         scale: 0.5,
@@ -104,8 +92,7 @@ export function sceneSprites(
     });
   }
   for (let i = 0; i < 4; i++) {
-    const phase = reduced ? i * 0.8 : time / 7000 + i * 1.57;
-    const at = iso(2 + Math.sin(phase) * 1.35, 2 + Math.cos(phase) * 1.35);
+    const at = residentPosition(time, i, reduced);
     const frame = reduced ? 0 : Math.floor(time / 160 + i) % 8;
     objects.push({
       key: `resident.${i}.${frame}`,
