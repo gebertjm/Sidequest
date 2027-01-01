@@ -32,6 +32,12 @@ starting landmarks and resume your discoveries later. A world seed makes the
 discoveries reproducible. The game loads separately from the studio and works
 offline once Settings → Offline access reports Ready.
 
+The village view now has touch/keyboard pan and zoom, a shared accessible place
+list, reduced effects and a restoration appearance preview. See the
+[renderer and asset-pipeline guide](docs/tiny-village/PHASE_3_IMPLEMENTATION.md)
+for the original artwork, comparison method and physical-device profiling still
+required before phase 3 can close.
+
 Village backups are separate from gallery exports. Use **Export village backup**
 before changing devices or origins. Imports are validated and previewed before
 replacement; **Restore checkpoint** explicitly returns to the prior saved state.

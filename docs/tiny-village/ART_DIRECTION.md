@@ -1,5 +1,9 @@
 # Tiny Village — art direction and original targets
 
+The phase-3 [asset workflow and provenance](ART_ASSETS.md) now provide original
+terrain/building/resident atlases based on these targets. See the
+[implementation and remaining profiling gates](PHASE_3_IMPLEMENTATION.md).
+
 The visual goal is a lived-in miniature: textured roofs, expressive silhouettes,
 warm windows and residents doing recognizable work. Composition and restoration
 detail should make the village immersive before adding particles or filters.

@@ -3,6 +3,8 @@
 For the proposed Tiny Village game, see the separate
 [game architecture decisions](tiny-village/ARCHITECTURE.md) and
 [implemented phase 2 foundation](tiny-village/PHASE_2_IMPLEMENTATION.md).
+The [phase 3 renderer](tiny-village/PHASE_3_IMPLEMENTATION.md) is isolated from
+simulation, saves and the server.
 The production image request and storage contracts below
 remain the current application architecture.
 
