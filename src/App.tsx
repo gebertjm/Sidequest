@@ -3,6 +3,11 @@ import {
   useEffect,
   useRef,
   useState,
+  useSyncExternalStore,
+  lazy,
+  Suspense,
+  Component,
+  type ReactNode,
   type FormEvent,
 } from "react";
 import {
@@ -26,6 +31,38 @@ import {
 import { download, exportImage, validateImport } from "./client/files";
 import { setupOffline } from "./client/offline";
 import { PromptGenerator } from "./client/PromptGenerator";
+import {
+  setAppUpdatePending,
+  villageUpdateBlocked,
+  subscribeVillageGuard,
+} from "./client/villageGuard";
+
+const Village = lazy(() => import("./client/village/Village"));
+class GameBoundary extends Component<
+  { children: ReactNode },
+  { failed: boolean }
+> {
+  state = { failed: false };
+  static getDerivedStateFromError() {
+    return { failed: true };
+  }
+  render() {
+    return this.state.failed ? (
+      <section className="page">
+        <h1>Village unavailable</h1>
+        <p role="alert">
+          The game could not load. Reopen online to finish installing its
+          offline copy, then try again. Stored villages have not been reset.
+        </p>
+        <a className="button secondary" href="#games">
+          Back to Games
+        </a>
+      </section>
+    ) : (
+      this.props.children
+    );
+  }
+}
 
 type Preferences = {
   name: string;
@@ -119,7 +156,16 @@ function Icon({
     </svg>
   );
 }
-const pages = ["home", "tools", "studio", "prompts", "gallery", "settings"];
+const pages = [
+  "home",
+  "tools",
+  "studio",
+  "prompts",
+  "gallery",
+  "settings",
+  "games",
+  "village",
+];
 const readPage = () =>
   pages.includes(location.hash.slice(1)) ? location.hash.slice(1) : "home";
 
@@ -129,6 +175,10 @@ export function App({
   provider?: ClientImageProvider;
 }) {
   const [page, setPage] = useState(readPage);
+  const villageBlocked = useSyncExternalStore(
+    subscribeVillageGuard,
+    villageUpdateBlocked,
+  );
   const [preferences, setPreferences] = useState(initialPreferences);
   const [name, setName] = useState(preferences.name);
   const [online, setOnline] = useState(navigator.onLine);
@@ -151,6 +201,7 @@ export function App({
     "Preparing offline access…",
   );
   const [update, setUpdate] = useState<ServiceWorkerRegistration>();
+  const [updateRequested, setUpdateRequested] = useState(false);
   const lock = useRef(false);
   const main = useRef<HTMLElement>(null);
   const fileInput = useRef<HTMLInputElement>(null);
@@ -215,12 +266,12 @@ export function App({
         .querySelector('meta[name="theme-color"]')
         ?.setAttribute("content", dark ? "#211f26" : "#f7f6f2");
     };
-    document.title = `${preferences.name} — image studio`;
+    document.title = `${preferences.name} — ${page === "village" ? "Tiny Village" : page === "games" ? "Games" : "image studio"}`;
     const media = matchMedia("(prefers-color-scheme: dark)");
     apply();
     media.addEventListener("change", apply);
     return () => media.removeEventListener("change", apply);
-  }, [preferences]);
+  }, [preferences, page]);
   useEffect(() => {
     if (!import.meta.env.DEV) return setupOffline(setOfflineStatus, setUpdate);
     setOfflineStatus("Offline shell is enabled in production builds.");
@@ -463,7 +514,7 @@ export function App({
       >
         Skip to content
       </a>
-      <aside className="sidebar">
+      <aside className="sidebar" inert={updateRequested}>
         <a className="brand" href="#home">
           {brand}
         </a>
@@ -473,6 +524,7 @@ export function App({
             [
               ["home", "Home", "home"],
               ["tools", "My tools", "grid"],
+              ["games", "Games", "compass"],
               ["gallery", "Gallery", "spark"],
               ["settings", "Settings", "settings"],
             ] as const
@@ -482,7 +534,8 @@ export function App({
               href={`#${id}`}
               aria-current={
                 page === id ||
-                (["studio", "prompts"].includes(page) && id === "tools")
+                (["studio", "prompts"].includes(page) && id === "tools") ||
+                (page === "village" && id === "games")
                   ? "page"
                   : undefined
               }
@@ -501,7 +554,7 @@ export function App({
         </div>
       </aside>
       <div className="app-body">
-        <header className="topbar">
+        <header className="topbar" inert={updateRequested}>
           <a className="mobile-brand brand" href="#home">
             {brand}
           </a>
@@ -516,16 +569,51 @@ export function App({
         {update && (
           <div className="update-banner">
             <span>
-              A new version is ready. Finish saving or exporting your image
-              first.
+              {updateRequested
+                ? "Installing update. Your saved progress is safe…"
+                : "A new version is ready. Finish saving or exporting before updating."}
             </span>
             <button
               className="button secondary"
-              disabled={busy || !!unsaved}
+              disabled={busy || !!unsaved || villageBlocked || updateRequested}
               onClick={() => {
+                if (
+                  villageUpdateBlocked() ||
+                  lock.current ||
+                  unsaved ||
+                  !update.waiting
+                )
+                  return;
+                // Hold new game mutations, including visibility-resume commands,
+                // until activation. A delayed controllerchange must not race a save.
+                setAppUpdatePending(true);
+                setUpdateRequested(true);
+                const release = () => {
+                  setAppUpdatePending(false);
+                  setUpdateRequested(false);
+                };
+                const changed = () => {
+                  clearTimeout(timer);
+                  if (villageUpdateBlocked() || lock.current) {
+                    release();
+                    setError(
+                      "The update is installed. Finish saving or exporting, then reopen the app.",
+                    );
+                  } else location.reload();
+                };
+                const timer = setTimeout(() => {
+                  navigator.serviceWorker.removeEventListener(
+                    "controllerchange",
+                    changed,
+                  );
+                  release();
+                  setError(
+                    "The update did not finish yet. Your village was kept; try updating again when ready.",
+                  );
+                }, 15_000);
                 navigator.serviceWorker.addEventListener(
                   "controllerchange",
-                  () => location.reload(),
+                  changed,
                   { once: true },
                 );
                 update.waiting?.postMessage({ type: "SKIP_WAITING" });
@@ -535,7 +623,7 @@ export function App({
             </button>
           </div>
         )}
-        <main id="main" ref={main} tabIndex={-1}>
+        <main id="main" ref={main} tabIndex={-1} inert={updateRequested}>
           {error && (
             <div className="notice error" role="alert">
               {error}
@@ -545,6 +633,37 @@ export function App({
             <p className="notice" role="status">
               {message}
             </p>
+          )}
+          {page === "games" && (
+            <section className="page">
+              <div className="eyebrow">SMALL WORLDS, NEW BEGINNINGS</div>
+              <h1>
+                Games<span className="brand-dot">.</span>
+              </h1>
+              <p className="page-description">
+                A little adventure, saved on your device.
+              </p>
+              <a className="studio-card" href="#village">
+                <span className="empty-icon">
+                  <Icon name="home" />
+                </span>
+                <div>
+                  <h2>Tiny Village: Lanternfall</h2>
+                  <p>
+                    Find a home beneath a forgotten lighthouse. An early village
+                    foundation with local saves and discoveries.
+                  </p>
+                  <span className="inline-link">Visit Merewick →</span>
+                </div>
+              </a>
+            </section>
+          )}
+          {page === "village" && (
+            <GameBoundary>
+              <Suspense fallback={<p role="status">Opening village…</p>}>
+                <Village />
+              </Suspense>
+            </GameBoundary>
           )}
           {page === "home" && (
             <section className="page">

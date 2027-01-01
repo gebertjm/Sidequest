@@ -2,8 +2,10 @@
 
 Phase 1 specification for [issue #3](https://github.com/gebertjm/Sidequest/issues/3)
 in the [delivery roadmap #2](https://github.com/gebertjm/Sidequest/issues/2).
-Status: proposed design, ready for review; implementation and owner acceptance
-are separate. Numerical tuning below is an initial hypothesis, not playtest data.
+Status: phase 1 accepted by the owner and merged in PR #14. The
+[phase 2 foundation](tiny-village/PHASE_2_IMPLEMENTATION.md) implements game entry,
+local saves and first discoveries; the remaining systems are future work.
+Numerical tuning below is an initial hypothesis, not playtest data.
 
 | Companion | Purpose |
 | --- | --- |

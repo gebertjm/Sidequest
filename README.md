@@ -23,7 +23,20 @@ People are the default focus, with adult age, presentation, body type, skin tone
 Tiny Village: Lanternfall is planned as an offline village-building adventure
 inside Sidequest. Start with the [game design and phase roadmap](docs/TINY_VILLAGE_DESIGN.md)
 for the story, opening content, visual targets, architecture and performance
-budgets. These are design specifications; the game is not implemented yet.
+budgets. The first village foundation is implemented; construction and the full
+campaign remain planned. See [phase 2 implementation](docs/tiny-village/PHASE_2_IMPLEMENTATION.md)
+for the save format and validation record.
+
+Open **Games → Tiny Village: Lanternfall** to create a village, inspect its three
+starting landmarks and resume your discoveries later. A world seed makes the
+discoveries reproducible. The game loads separately from the studio and works
+offline once Settings → Offline access reports Ready.
+
+Village backups are separate from gallery exports. Use **Export village backup**
+before changing devices or origins. Imports are validated and previewed before
+replacement; **Restore checkpoint** explicitly returns to the prior saved state.
+If storage fails, retry saving or export the separately labeled unsaved recovery
+backup. Local data has no cloud sync and is not partitioned by Access identity.
 
 Use **Node.js 24** and npm. Tests/builds need no Cloudflare credentials.
 
