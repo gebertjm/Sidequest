@@ -89,6 +89,12 @@ gather-success text; both were corrected, with a migration regression added.
 Confirmation cancellation now returns keyboard focus. Follow-up review found no
 remaining blocker, without independently executing the suites.
 
+The first CI run exposed a fault-injection fixture race: installing a write
+failure immediately after clicking Start could intercept creation instead of
+restoration. The fixture now waits for committed creation and targets only the
+cottage-restoration candidate; the unchanged assertions still verify the saved
+balance before failure and exactly one restoration after retry.
+
 This is a major-mechanics PR under AGENTS.md: request manual owner review, keep
 it out of auto-merge, record all actual test results in the PR/issue and leave
 issue #6 open until review, required checks and merge are complete. No backend,

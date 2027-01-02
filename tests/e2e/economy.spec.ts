@@ -107,20 +107,30 @@ test("preserves old backups and keeps a failed restoration unspent until retry c
   await page
     .getByRole("button", { name: "Start village", exact: true })
     .click();
+  const review = page.getByRole("button", {
+    name: "Review cottage restoration",
+    exact: true,
+  });
+  // The click starts an asynchronous transaction. Install the failure only
+  // after creation commits, and target the restoration rather than background
+  // resume writes, so slower runners exercise the intended recovery boundary.
+  await expect(review).toBeEnabled();
   await page.evaluate(() => {
     const put = IDBObjectStore.prototype.put;
     (window as unknown as { restoreWrites: () => void }).restoreWrites = () => {
       IDBObjectStore.prototype.put = put;
     };
     IDBObjectStore.prototype.put = function (value, key) {
-      if (this.name === "slots" && key === "active")
+      if (
+        this.name === "slots" &&
+        key === "active" &&
+        value.save.state.economy.restored.includes("cottage")
+      )
         throw new DOMException("Full", "QuotaExceededError");
       return put.call(this, value, key);
     };
   });
-  await page
-    .getByRole("button", { name: "Review cottage restoration", exact: true })
-    .click();
+  await review.click();
   await page
     .getByRole("button", { name: "Confirm restoration", exact: true })
     .click();
