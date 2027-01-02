@@ -2,11 +2,19 @@ import { useEffect, useRef, useState } from "react";
 import { BUILDINGS, type Appearance, type BuildingId } from "./scene";
 import { VillageRenderer } from "./renderer";
 
-export function VillageView() {
+export function VillageView({
+  restored = [],
+  celebrated = false,
+}: {
+  restored?: readonly BuildingId[];
+  celebrated?: boolean;
+}) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<VillageRenderer | undefined>(undefined);
   const [selected, setSelected] = useState<BuildingId | null>("cottage");
-  const [appearance, setAppearance] = useState<Appearance>("repaired");
+  const [appearance, setAppearance] = useState<Appearance | "current">(
+    "current",
+  );
   const [reduced, setReduced] = useState(false);
   const [systemReduced, setSystemReduced] = useState(
     () => matchMedia("(prefers-reduced-motion: reduce)").matches,
@@ -28,6 +36,8 @@ export function VillageView() {
     try {
       current = new VillageRenderer(canvas.current!, {
         appearance,
+        restored,
+        celebrated,
         reduced: reduced || systemReduced,
         selected,
         onSelect: setSelected,
@@ -60,10 +70,12 @@ export function VillageView() {
     () =>
       renderer.current?.update({
         appearance,
+        restored,
+        celebrated,
         reduced: reduced || systemReduced,
         selected,
       }),
-    [appearance, reduced, systemReduced, selected],
+    [appearance, reduced, systemReduced, selected, restored, celebrated],
   );
   const name =
     BUILDINGS.find((b) => b.id === selected)?.name ?? "No place selected";
@@ -163,9 +175,10 @@ export function VillageView() {
             aria-label="Village appearance"
             value={appearance}
             onChange={(event) =>
-              setAppearance(event.target.value as Appearance)
+              setAppearance(event.target.value as Appearance | "current")
             }
           >
+            <option value="current">My village</option>
             <option value="damaged">Before restoration</option>
             <option value="repaired">Restored</option>
             <option value="flourishing">Flourishing</option>

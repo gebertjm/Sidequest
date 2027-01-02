@@ -117,7 +117,7 @@ test("imports only after confirmation, rejects invalid/future/oversized backups 
   }
   await importFile(page, " ".repeat(5 * 1024 * 1024 + 1));
   await expect(page.getByRole("alert")).toContainText("5 MiB");
-  const { clock, ...state } = original.state;
+  const { clock, economy, ...state } = original.state;
   await importFile(page, {
     ...original,
     schemaVersion: 1,
@@ -125,7 +125,7 @@ test("imports only after confirmation, rejects invalid/future/oversized backups 
   });
   await page.getByRole("button", { name: "Confirm import" }).click();
   await expect(page.locator(".village-discovery")).toHaveCount(0);
-  expect((await backup(page)).schemaVersion).toBe(2);
+  expect((await backup(page)).schemaVersion).toBe(3);
   await page.reload();
   await expect(
     page.getByRole("heading", { name: "Merewick", exact: true }),

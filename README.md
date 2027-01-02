@@ -23,8 +23,8 @@ People are the default focus, with adult age, presentation, body type, skin tone
 Tiny Village: Lanternfall is planned as an offline village-building adventure
 inside Sidequest. Start with the [game design and phase roadmap](docs/TINY_VILLAGE_DESIGN.md)
 for the story, opening content, visual targets, architecture and performance
-budgets. The first village foundation is implemented; construction and the full
-campaign remain planned. See [phase 2 implementation](docs/tiny-village/PHASE_2_IMPLEMENTATION.md)
+budgets. The village foundation and construction/resource economy are implemented;
+the full campaign remains planned. See [phase 2 implementation](docs/tiny-village/PHASE_2_IMPLEMENTATION.md)
 for the save format and validation record.
 
 Open **Games → Tiny Village: Lanternfall** to create a village, inspect its three
@@ -37,6 +37,13 @@ list, reduced effects and a restoration appearance preview. See the
 [renderer and asset-pipeline guide](docs/tiny-village/PHASE_3_IMPLEMENTATION.md)
 for the original artwork, comparison method and physical-device profiling still
 required before phase 3 can close.
+
+Use the project board to gather supplies, review building costs, restore places
+and assign optional workers. The mill improves harvests, the storehouse expands
+capacity and the square hosts a community gathering. **My village** shows saved
+building progress; the other appearance options are cosmetic previews. The
+[phase 4 guide](docs/tiny-village/PHASE_4_IMPLEMENTATION.md) describes production,
+overflow recovery and migration of existing backups to save schema 3.
 
 Village backups are separate from gallery exports. Use **Export village backup**
 before changing devices or origins. Imports are validated and previewed before

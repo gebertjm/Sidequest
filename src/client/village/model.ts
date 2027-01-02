@@ -1,14 +1,22 @@
+import {
+  emptyEconomy,
+  settleEconomy,
+  applyEconomy,
+  type EconomyState,
+  type EconomyAction,
+} from "./economy";
 export const LANDMARKS = ["cottage", "landing", "lantern-square"] as const;
 export type Landmark = (typeof LANDMARKS)[number];
 export const MAX_AWAY_MS = 8 * 60 * 60 * 1000;
 export const MAX_TIME = 8_640_000_000_000_000;
 export type VillageSave = {
   format: "sidequest-tiny-village";
-  schemaVersion: 2;
+  schemaVersion: 3;
   contentVersion: 1;
   id: string;
   revision: number;
   state: {
+    economy: EconomyState;
     name: string;
     seed: string;
     random: number;
@@ -20,7 +28,8 @@ export type VillageSave = {
 };
 export type Command =
   | { id: string; type: "inspect"; landmark: Landmark }
-  | { id: string; type: "resume" | "rebase-clock"; now: number };
+  | { id: string; type: "resume" | "rebase-clock"; now: number }
+  | { id: string; type: "economy"; action: EconomyAction; now: number };
 
 export function seedNumber(seed: string) {
   let value = 2166136261;
@@ -42,11 +51,12 @@ export function newVillage(
 ): VillageSave {
   return {
     format: "sidequest-tiny-village",
-    schemaVersion: 2,
+    schemaVersion: 3,
     contentVersion: 1,
     id,
     revision: 0,
     state: {
+      economy: emptyEconomy(),
       name: name.trim(),
       seed,
       random: seedNumber(seed),
@@ -77,16 +87,19 @@ export function transition(save: VillageSave, command: Command): VillageSave {
       command.now > MAX_TIME
     )
       throw new Error("Invalid time.");
-    if (command.type === "resume") {
-      if (command.now <= state.clock.creditedThrough) return save;
-      state.clock.lastAwayMs = Math.min(
-        command.now - state.clock.creditedThrough,
-        MAX_AWAY_MS,
-      );
-      state.clock.creditedThrough = command.now;
-    } else {
+    if (command.type === "rebase-clock") {
       if (command.now >= state.clock.creditedThrough) return save;
       state.clock = { creditedThrough: command.now, lastAwayMs: 0 };
+    } else {
+      if (command.now > state.clock.creditedThrough) {
+        const elapsed = Math.min(
+          command.now - state.clock.creditedThrough,
+          MAX_AWAY_MS,
+        );
+        settleEconomy(state, elapsed);
+        state.clock = { creditedThrough: command.now, lastAwayMs: elapsed };
+      } else if (command.type === "resume") return save;
+      if (command.type === "economy") applyEconomy(state, command.action);
     }
   }
   if (save.revision >= 1_000_000_000)
