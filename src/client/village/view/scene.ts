@@ -53,8 +53,10 @@ export function pickBuilding(point: Point): BuildingId | null {
 }
 export function sceneSprites(
   time: number,
-  appearance: Appearance,
+  appearance: Appearance | "current",
   reduced: boolean,
+  restored: readonly BuildingId[] = [],
+  celebrated = false,
 ): Sprite[] {
   const ground: Sprite[] = [],
     objects: Sprite[] = [];
@@ -74,7 +76,7 @@ export function sceneSprites(
   for (const building of BUILDINGS) {
     const at = buildingPosition(building.id);
     objects.push({
-      key: `${building.id}.${appearance}`,
+      key: `${building.id}.${appearance === "current" ? (restored.includes(building.id) ? (celebrated ? "flourishing" : "repaired") : "damaged") : appearance}`,
       ...at,
       scale: 0.5,
       depth: at.y,
@@ -104,6 +106,7 @@ export function sceneSprites(
   objects.sort((a, b) => a.depth - b.depth);
   if (appearance !== "damaged")
     for (const id of ["cottage", "bakery", "lantern-square"] as const) {
+      if (appearance === "current" && !restored.includes(id)) continue;
       const at = buildingPosition(id);
       objects.push({
         key: "glow",

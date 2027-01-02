@@ -5,6 +5,8 @@ For the proposed Tiny Village game, see the separate
 [implemented phase 2 foundation](tiny-village/PHASE_2_IMPLEMENTATION.md).
 The [phase 3 renderer](tiny-village/PHASE_3_IMPLEMENTATION.md) is isolated from
 simulation, saves and the server.
+The [construction/economy guide](tiny-village/PHASE_4_IMPLEMENTATION.md) records
+the schema-3 migration, transactional resource rules and bounded production.
 The production image request and storage contracts below
 remain the current application architecture.
 

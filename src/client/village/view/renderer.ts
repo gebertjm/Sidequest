@@ -9,7 +9,9 @@ import {
 } from "./scene";
 
 export type RendererOptions = {
-  appearance: Appearance;
+  appearance: Appearance | "current";
+  restored?: readonly BuildingId[];
+  celebrated?: boolean;
   reduced: boolean;
   selected: BuildingId | null;
   onSelect: (id: BuildingId | null) => void;
@@ -192,7 +194,10 @@ export class VillageRenderer {
   }
   update(
     options: Partial<
-      Pick<RendererOptions, "appearance" | "reduced" | "selected">
+      Pick<
+        RendererOptions,
+        "appearance" | "reduced" | "selected" | "restored" | "celebrated"
+      >
     >,
   ) {
     this.options = { ...this.options, ...options };
@@ -261,6 +266,8 @@ export class VillageRenderer {
       time,
       this.options.appearance,
       this.options.reduced,
+      this.options.restored,
+      this.options.celebrated,
     );
     this.total = sprites.length;
     this.visible = 0;
@@ -298,6 +305,30 @@ export class VillageRenderer {
         continue;
       ctx.globalAlpha = sprite.opacity ?? 1;
       ctx.drawImage(this.images[frame.atlas], sx, sy, sw, sh, x, y, w, h);
+      if (
+        sprite.key.startsWith("mill.") &&
+        sprite.key !== "mill.damaged" &&
+        this.options.restored?.includes("mill")
+      ) {
+        ctx.save();
+        ctx.translate(sprite.x + 39, sprite.y - 19);
+        ctx.scale(13, 19);
+        ctx.fillStyle = "#6a5945";
+        ctx.beginPath();
+        ctx.arc(0, 0, 1, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = "#c3aa78";
+        ctx.lineWidth = 0.13;
+        ctx.stroke();
+        ctx.rotate(this.options.reduced ? 0 : time / 1800);
+        for (let angle = 0; angle < Math.PI * 2; angle += Math.PI / 4) {
+          ctx.beginPath();
+          ctx.moveTo(0, 0);
+          ctx.lineTo(Math.cos(angle) * 0.9, Math.sin(angle) * 0.9);
+          ctx.stroke();
+        }
+        ctx.restore();
+      }
       this.visible++;
     }
     ctx.globalAlpha = 1;

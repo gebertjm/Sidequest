@@ -11,6 +11,7 @@ import { landmarks } from "./content";
 import type { VillageSave } from "./model";
 import { villageSession as session } from "./session";
 import "./village.css";
+import { EconomyPanel } from "./EconomyPanel";
 import { VillageView } from "./view/VillageView";
 
 export default function Village() {
@@ -211,10 +212,13 @@ export default function Village() {
             <h2>{save.state.name}</h2>
             <span className="village-saved">Saved on this device</span>
           </div>
-          <VillageView />
+          <VillageView
+            restored={save.state.economy.restored}
+            celebrated={save.state.economy.celebrated}
+          />
           <p className="field-help">
-            An early glimpse of Lanternfall. For now, explore its quiet places
-            and keep a backup of your discoveries.
+            Restore the village, meet its needs and keep a backup of your
+            discoveries.
           </p>
           <dl className="village-resources" aria-label="Village supplies">
             {Object.entries(save.state.resources).map(
@@ -226,6 +230,12 @@ export default function Village() {
               ),
             )}
           </dl>
+          <EconomyPanel
+            save={save}
+            disabled={disabled}
+            act={(action) => void session.economy(action)}
+            collect={() => void session.resume()}
+          />
           <h2>Take a look around</h2>
           <div className="village-places">
             {landmarks.map((place) => {
@@ -254,8 +264,8 @@ export default function Village() {
             })}
           </div>
           <p className="field-help">
-            Discoveries save before they appear here. Supplies are ready for
-            future restoration; looking around never spends them.
+            Discoveries save before they appear here. Looking around never
+            spends supplies.
           </p>
           {save.state.clock.creditedThrough > Date.now() + 60_000 && (
             <div className="notice">

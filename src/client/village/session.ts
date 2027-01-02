@@ -1,3 +1,4 @@
+import type { EconomyAction } from "./economy";
 import {
   appUpdatePending,
   setVillageUpdateBlocked,
@@ -208,6 +209,14 @@ export class VillageSession {
     } catch (error) {
       this.set({ error: (error as Error).message });
     }
+  }
+  economy(action: EconomyAction) {
+    return this.command({
+      id: crypto.randomUUID(),
+      type: "economy",
+      action,
+      now: this.now(),
+    });
   }
   inspect(landmark: Landmark) {
     return this.command({ id: crypto.randomUUID(), type: "inspect", landmark });

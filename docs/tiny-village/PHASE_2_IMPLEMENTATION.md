@@ -1,5 +1,8 @@
 # Tiny Village — phase 2 foundation
 
+Historical phase-2 contract: [phase 4](PHASE_4_IMPLEMENTATION.md) now writes
+schema 3 and migrates the earlier exports while preserving their contents.
+
 Implements [issue #4](https://github.com/gebertjm/Sidequest/issues/4) from the
 owner-accepted [design](../TINY_VILLAGE_DESIGN.md). Phase 1 was accepted in the
 conversation, recorded on PR #14 and merged as `6b0ec08`; issue #3 is closed.

@@ -1,3 +1,9 @@
+import {
+  emptyEconomy,
+  PROJECTS,
+  RESOURCE_KEYS,
+  type EconomyState,
+} from "./economy";
 import { LANDMARKS, MAX_AWAY_MS, MAX_TIME, type VillageSave } from "./model";
 
 export const MAX_IMPORT_BYTES = 5 * 1024 * 1024;
@@ -47,11 +53,15 @@ export function validateSave(input: unknown): VillageSave {
   const save = record(input);
   if (save.format !== "sidequest-tiny-village")
     throw new SaveFormatError("Choose a Tiny Village backup.");
-  if (typeof save.schemaVersion === "number" && save.schemaVersion > 2)
+  if (typeof save.schemaVersion === "number" && save.schemaVersion > 3)
     throw new FutureSaveError(
       "This backup needs a newer Sidequest version. Keep it and update the app.",
     );
-  if (save.schemaVersion !== 1 && save.schemaVersion !== 2)
+  if (
+    save.schemaVersion !== 1 &&
+    save.schemaVersion !== 2 &&
+    save.schemaVersion !== 3
+  )
     throw new SaveFormatError("Unsupported backup version.");
   if (save.contentVersion !== 1)
     throw new FutureSaveError(
@@ -74,6 +84,7 @@ export function validateSave(input: unknown): VillageSave {
     "resources",
     "recentCommands",
     save.schemaVersion === 1 ? "lastSeen" : "clock",
+    ...(save.schemaVersion === 3 ? ["economy"] : []),
   ]);
   const resources = record(state.resources);
   keys(resources, ["wood", "stone", "food", "goods"]);
@@ -106,23 +117,37 @@ export function validateSave(input: unknown): VillageSave {
   keys(clock, ["creditedThrough", "lastAwayMs"]);
   const random = integer(state.random, 0xffffffff);
   if (!random) throw new SaveFormatError("Invalid random state.");
+  const economy =
+    save.schemaVersion === 3 ? validateEconomy(state.economy) : emptyEconomy();
+  const inventory = {
+    wood: integer(resources.wood, 100),
+    stone: integer(resources.stone, 100),
+    food: integer(resources.food, 100),
+    goods: integer(resources.goods, 100),
+  };
+  const limit = economy.restored.includes("storehouse") ? 100 : 60;
+  for (const key of RESOURCE_KEYS)
+    if (inventory[key] > limit) {
+      if (save.schemaVersion === 3)
+        throw new SaveFormatError(
+          "Inventory exceeds this village's storage capacity.",
+        );
+      economy.pending[key] += inventory[key] - limit;
+      inventory[key] = limit;
+    }
   return {
     format: "sidequest-tiny-village",
-    schemaVersion: 2,
+    schemaVersion: 3,
     contentVersion: 1,
     id: id(save.id),
     revision: integer(save.revision, 1_000_000_000),
     state: {
+      economy,
       name: text(state.name, 32),
       seed: text(state.seed, 64),
       random,
       discoveries,
-      resources: {
-        wood: integer(resources.wood, 100),
-        stone: integer(resources.stone, 100),
-        food: integer(resources.food, 100),
-        goods: integer(resources.goods, 100),
-      },
+      resources: inventory,
       recentCommands,
       clock: {
         creditedThrough: integer(clock.creditedThrough, MAX_TIME),
@@ -146,4 +171,60 @@ export function parseSave(source: string): VillageSave {
 }
 export function serializeSave(save: VillageSave) {
   return JSON.stringify(validateSave(save), null, 2);
+}
+
+function validateEconomy(input: unknown): EconomyState {
+  const e = record(input);
+  keys(e, Object.keys(emptyEconomy()));
+  if (
+    !Array.isArray(e.restored) ||
+    e.restored.length > 8 ||
+    new Set(e.restored).size !== e.restored.length ||
+    e.restored.some((id) => !PROJECTS.some((p) => p.id === id))
+  )
+    throw new SaveFormatError("Invalid restored buildings.");
+  const restored = e.restored as EconomyState["restored"];
+  for (const project of PROJECTS)
+    if (
+      restored.includes(project.id) &&
+      project.requires.some((id) => !restored.includes(id))
+    )
+      throw new SaveFormatError("Invalid building prerequisites.");
+  for (const key of [
+    "celebrated",
+    "gardenAssigned",
+    "workshopAssigned",
+    "prepared",
+  ])
+    if (typeof e[key] !== "boolean")
+      throw new SaveFormatError("Invalid economy flag.");
+  const pending = record(e.pending);
+  keys(pending, [...RESOURCE_KEYS]);
+  const result: EconomyState = {
+    restored: [...restored],
+    celebrated: e.celebrated as boolean,
+    gardenAssigned: e.gardenAssigned as boolean,
+    workshopAssigned: e.workshopAssigned as boolean,
+    prepared: e.prepared as boolean,
+    queue: integer(e.queue, 10),
+    gardenRemainder: integer(e.gardenRemainder, 59999),
+    workshopRemainder: integer(e.workshopRemainder, 59999),
+    pending: {
+      wood: integer(pending.wood, 10000),
+      stone: integer(pending.stone, 10000),
+      food: integer(pending.food, 10000),
+      goods: integer(pending.goods, 10000),
+    },
+  };
+  if (
+    ((result.gardenAssigned || result.gardenRemainder) &&
+      !restored.includes("garden")) ||
+    ((result.workshopAssigned || result.queue || result.workshopRemainder) &&
+      !restored.includes("workshop")) ||
+    (result.prepared && !restored.includes("bakery")) ||
+    (result.celebrated && !restored.includes("lantern-square")) ||
+    (result.workshopRemainder && !result.queue)
+  )
+    throw new SaveFormatError("Invalid work or progression state.");
+  return result;
 }
