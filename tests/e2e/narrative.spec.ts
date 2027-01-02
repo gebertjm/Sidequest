@@ -21,6 +21,9 @@ async function welcome(page: Page, name: string, response: string) {
     name: `Talk to ${name}`,
     exact: true,
   });
+  // Keyboard focus does not wait for a disabled control to become enabled.
+  // Let the previous journal save commit before pressing Enter on this button.
+  await expect(talk).toBeEnabled();
   await talk.focus();
   await page.keyboard.press("Enter");
   const conversation = page.getByRole("region", {
