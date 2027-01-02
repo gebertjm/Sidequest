@@ -1,13 +1,16 @@
 import { useEffect, useRef, useState } from "react";
 import { BUILDINGS, type Appearance, type BuildingId } from "./scene";
 import { VillageRenderer } from "./renderer";
+import type { NarrativeState } from "../narrative";
 
 export function VillageView({
   restored = [],
   celebrated = false,
+  narrative,
 }: {
   restored?: readonly BuildingId[];
   celebrated?: boolean;
+  narrative?: NarrativeState;
 }) {
   const canvas = useRef<HTMLCanvasElement>(null);
   const renderer = useRef<VillageRenderer | undefined>(undefined);
@@ -38,6 +41,7 @@ export function VillageView({
         appearance,
         restored,
         celebrated,
+        narrative,
         reduced: reduced || systemReduced,
         selected,
         onSelect: setSelected,
@@ -72,10 +76,19 @@ export function VillageView({
         appearance,
         restored,
         celebrated,
+        narrative,
         reduced: reduced || systemReduced,
         selected,
       }),
-    [appearance, reduced, systemReduced, selected, restored, celebrated],
+    [
+      appearance,
+      reduced,
+      systemReduced,
+      selected,
+      restored,
+      celebrated,
+      narrative,
+    ],
   );
   const name =
     BUILDINGS.find((b) => b.id === selected)?.name ?? "No place selected";
@@ -225,6 +238,16 @@ export function VillageView({
           ? `${name} is selected.`
           : "No place selected. Choose a place from the list."}
       </p>
+      {restored.includes("garden") && narrative?.choices["jun.garden"] && (
+        <p className="notice">
+          {narrative.choices["jun.garden"] === "shared"
+            ? "Jun's garden: a shared-harvest sign marks the bed for meals planned together."
+            : "Jun's garden: a quiet seed-exchange shelf welcomes the next arrival."}
+          {narrative.completed.includes("personal.jun.seeds")
+            ? " Flowers from your salvaged seeds grow around it."
+            : ""}
+        </p>
+      )}
     </section>
   );
 }

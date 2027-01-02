@@ -5,17 +5,24 @@ import {
   type EconomyState,
   type EconomyAction,
 } from "./economy";
+import {
+  emptyNarrative,
+  applyNarrative,
+  type NarrativeState,
+  type NarrativeAction,
+} from "./narrative";
 export const LANDMARKS = ["cottage", "landing", "lantern-square"] as const;
 export type Landmark = (typeof LANDMARKS)[number];
 export const MAX_AWAY_MS = 8 * 60 * 60 * 1000;
 export const MAX_TIME = 8_640_000_000_000_000;
 export type VillageSave = {
   format: "sidequest-tiny-village";
-  schemaVersion: 3;
+  schemaVersion: 4;
   contentVersion: 1;
   id: string;
   revision: number;
   state: {
+    narrative: NarrativeState;
     economy: EconomyState;
     name: string;
     seed: string;
@@ -29,7 +36,8 @@ export type VillageSave = {
 export type Command =
   | { id: string; type: "inspect"; landmark: Landmark }
   | { id: string; type: "resume" | "rebase-clock"; now: number }
-  | { id: string; type: "economy"; action: EconomyAction; now: number };
+  | { id: string; type: "economy"; action: EconomyAction; now: number }
+  | { id: string; type: "narrative"; action: NarrativeAction; now: number };
 
 export function seedNumber(seed: string) {
   let value = 2166136261;
@@ -51,11 +59,12 @@ export function newVillage(
 ): VillageSave {
   return {
     format: "sidequest-tiny-village",
-    schemaVersion: 3,
+    schemaVersion: 4,
     contentVersion: 1,
     id,
     revision: 0,
     state: {
+      narrative: emptyNarrative(),
       economy: emptyEconomy(),
       name: name.trim(),
       seed,
@@ -100,6 +109,10 @@ export function transition(save: VillageSave, command: Command): VillageSave {
         state.clock = { creditedThrough: command.now, lastAwayMs: elapsed };
       } else if (command.type === "resume") return save;
       if (command.type === "economy") applyEconomy(state, command.action);
+      else if (command.type === "narrative")
+        applyNarrative(state, command.action);
+      else if (command.type !== "resume")
+        throw new Error("Unknown village command.");
     }
   }
   if (save.revision >= 1_000_000_000)

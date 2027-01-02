@@ -79,7 +79,7 @@ test("plays the active opening construction loop, confirms costs and persists th
     .getByRole("button", { name: "Hold a village gathering", exact: true })
     .click();
   let saved = await backup(page);
-  expect(saved.schemaVersion).toBe(3);
+  expect(saved.schemaVersion).toBe(4);
   expect(saved.state.economy.celebrated).toBe(true);
   expect(saved.state.economy.restored).toHaveLength(5);
   expect(saved.state.resources).toEqual({
@@ -145,7 +145,7 @@ test("preserves old backups and keeps a failed restoration unspent until retry c
   saved = await backup(page);
   expect(saved.state.resources.wood).toBe(2);
   expect(saved.state.economy.restored).toEqual(["cottage"]);
-  const { economy, ...oldState } = saved.state;
+  const { economy, narrative, ...oldState } = saved.state;
   oldState.resources.wood = 100;
   await page
     .getByLabel("Import village backup", { exact: true })

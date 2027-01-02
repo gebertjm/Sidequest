@@ -1,4 +1,5 @@
 import type { EconomyAction } from "./economy";
+import type { NarrativeAction } from "./narrative";
 import {
   appUpdatePending,
   setVillageUpdateBlocked,
@@ -214,6 +215,14 @@ export class VillageSession {
     return this.command({
       id: crypto.randomUUID(),
       type: "economy",
+      action,
+      now: this.now(),
+    });
+  }
+  narrative(action: NarrativeAction) {
+    return this.command({
+      id: crypto.randomUUID(),
+      type: "narrative",
       action,
       now: this.now(),
     });

@@ -36,7 +36,7 @@ function garden() {
 }
 describe("construction economy", () => {
   it("preserves legacy stock above capacity as pending and rejects over-capacity schema 3 imports", () => {
-    const { economy, ...state } = fresh().state;
+    const { economy, narrative, ...state } = fresh().state;
     const legacy = {
       ...fresh(),
       schemaVersion: 2,
@@ -195,7 +195,7 @@ describe("construction economy", () => {
     expect(save.state.resources.food).toBe(61);
   });
   it("migrates schema 2 without losing discoveries/supplies and rejects malformed schema 3 economy", () => {
-    const { economy, ...legacyState } = garden().state;
+    const { economy, narrative, ...legacyState } = garden().state;
     const legacy = { ...garden(), schemaVersion: 2, state: legacyState };
     const migrated = validateSave(legacy);
     expect(migrated.state.resources).toEqual(legacy.state.resources);

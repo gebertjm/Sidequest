@@ -1,4 +1,5 @@
 import { Camera, type Point } from "./camera";
+import type { NarrativeState } from "../narrative";
 import { ATLAS_SIZES, FRAMES, loadAtlases, type AtlasName } from "./assets";
 import {
   buildingPosition,
@@ -12,6 +13,7 @@ export type RendererOptions = {
   appearance: Appearance | "current";
   restored?: readonly BuildingId[];
   celebrated?: boolean;
+  narrative?: NarrativeState;
   reduced: boolean;
   selected: BuildingId | null;
   onSelect: (id: BuildingId | null) => void;
@@ -196,7 +198,12 @@ export class VillageRenderer {
     options: Partial<
       Pick<
         RendererOptions,
-        "appearance" | "reduced" | "selected" | "restored" | "celebrated"
+        | "appearance"
+        | "reduced"
+        | "selected"
+        | "restored"
+        | "celebrated"
+        | "narrative"
       >
     >,
   ) {
@@ -268,6 +275,7 @@ export class VillageRenderer {
       this.options.reduced,
       this.options.restored,
       this.options.celebrated,
+      this.options.narrative,
     );
     this.total = sprites.length;
     this.visible = 0;
@@ -305,6 +313,30 @@ export class VillageRenderer {
         continue;
       ctx.globalAlpha = sprite.opacity ?? 1;
       ctx.drawImage(this.images[frame.atlas], sx, sy, sw, sh, x, y, w, h);
+      if (
+        sprite.key === "garden.repaired" ||
+        sprite.key === "garden.flourishing"
+      ) {
+        const choice =
+          this.options.appearance === "current" &&
+          this.options.narrative?.choices["jun.garden"];
+        if (choice) {
+          ctx.save();
+          ctx.translate(sprite.x + 22, sprite.y - 5);
+          ctx.fillStyle = "#64513c";
+          ctx.fillRect(-1, -16, 3, 20);
+          ctx.fillStyle = choice === "shared" ? "#cfaa68" : "#658466";
+          ctx.fillRect(-9, -17, 20, 8);
+          if (choice === "quiet") {
+            ctx.fillStyle = "#d9c799";
+            ctx.fillRect(-7, -10, 16, 3);
+          } else {
+            ctx.fillStyle = "#fff1c2";
+            ctx.fillRect(-6, -14, 12, 2);
+          }
+          ctx.restore();
+        }
+      }
       if (
         sprite.key.startsWith("mill.") &&
         sprite.key !== "mill.damaged" &&
