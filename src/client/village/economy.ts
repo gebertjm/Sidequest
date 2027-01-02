@@ -161,6 +161,10 @@ function grant(
   state.resources[key] += taken;
   state.economy.pending[key] += amount - taken;
 }
+// Shared by one-time authored quest rewards; callers mutate only a candidate.
+export function grantResources(state: State, reward: Partial<Resources>) {
+  for (const key of RESOURCE_KEYS) grant(state, key, reward[key] ?? 0);
+}
 // O(1) catch-up; residues are earned work, never an unbounded bank of blocked time.
 export function settleEconomy(state: State, elapsed: number) {
   const e = state.economy,

@@ -1,5 +1,8 @@
 # Tiny Village — construction and economy
 
+Historical phase-4 format: [phase 5](PHASE_5_IMPLEMENTATION.md) writes schema 4
+and preserves schema-3 economy state during migration.
+
 Implements [phase 4 / issue #6](https://github.com/gebertjm/Sidequest/issues/6)
 on the merged renderer and walking fix (`069328b`). Phase 3's physical-device
 profiling remains open; the owner explicitly requested the next gameplay phase.

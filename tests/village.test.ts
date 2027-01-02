@@ -90,7 +90,7 @@ describe("deterministic village model and backup format", () => {
       landmark: "landing",
     });
     expect(parseSave(serializeSave(save))).toEqual(save);
-    const { clock, economy, ...oldState } = save.state;
+    const { clock, economy, narrative, ...oldState } = save.state;
     const old = {
       ...save,
       schemaVersion: 1,
@@ -264,7 +264,7 @@ describe("transactional village saves", () => {
     const { repo, name } = repository();
     const first = await repo.write(null, initial(), true);
     const db = await openDB(name);
-    const { clock, economy, ...state } = initial().state;
+    const { clock, economy, narrative, ...state } = initial().state;
     await db.put(
       "slots",
       {
@@ -284,7 +284,7 @@ describe("transactional village saves", () => {
       transition(loaded.save!, { id: "migrate", type: "resume", now: 2000 }),
       false,
     );
-    expect((await db.get("slots", "active")).save.schemaVersion).toBe(3);
+    expect((await db.get("slots", "active")).save.schemaVersion).toBe(4);
     db.close();
   });
   it("exposes broken generation metadata as recoverable instead of trapping healthy-looking saves", async () => {

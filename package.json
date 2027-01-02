@@ -19,7 +19,8 @@
     "benchmark:village": "node scripts/benchmark-village.mjs",
     "check:functions": "wrangler pages functions build functions --outdir .pages-functions-build",
     "check:worker": "wrangler deploy --dry-run --env=\"\" --outdir .worker-build",
-    "check": "npm test && npm run check:worker"
+    "validate:village": "node scripts/validate-village-content.mjs",
+    "check": "npm run validate:village && npm test && npm run check:worker"
   },
   "dependencies": {
     "idb": "^8.0.0",

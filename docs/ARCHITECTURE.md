@@ -7,6 +7,8 @@ The [phase 3 renderer](tiny-village/PHASE_3_IMPLEMENTATION.md) is isolated from
 simulation, saves and the server.
 The [construction/economy guide](tiny-village/PHASE_4_IMPLEMENTATION.md) records
 the schema-3 migration, transactional resource rules and bounded production.
+The [villagers/narrative guide](tiny-village/PHASE_5_IMPLEMENTATION.md) describes
+schema 4, persistent choices, one-time quest rewards and content graph validation.
 The production image request and storage contracts below
 remain the current application architecture.
 

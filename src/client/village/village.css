@@ -17,7 +17,7 @@
   line-height: 1.65;
   overflow-wrap: anywhere;
 }
-.village-card input:not([type="file"]) {
+.village-card input:not([type="file"]):not([type="checkbox"]) {
   display: block;
   width: 100%;
   margin: 8px 0 20px;
@@ -97,6 +97,14 @@
   display: block;
   margin-top: 10px;
 }
+.village-page input[type="checkbox"] {
+  width: 18px;
+  min-height: 18px;
+  flex: 0 0 18px;
+}
+.village-page .checkbox-label {
+  min-height: 44px;
+}
 .village-world {
   margin-top: 20px;
 }
@@ -155,6 +163,79 @@
 .village-selected {
   color: var(--muted);
   font-size: 14px;
+}
+.village-story {
+  margin: 28px 0;
+  color: var(--ink);
+}
+.village-story .village-card p,
+.village-story li {
+  font-size: 1em;
+  line-height: 1.75;
+}
+.village-story select {
+  display: block;
+  min-height: 44px;
+  margin-top: 6px;
+}
+.village-story .button,
+.village-story select {
+  font-size: 1em;
+  max-width: 100%;
+}
+.village-story .eyebrow {
+  letter-spacing: 0.12em;
+}
+.village-story h4 {
+  font-size: 1.15em;
+  margin: 12px 0;
+}
+.village-story li + li {
+  margin-top: 8px;
+}
+.village-resident-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+.village-resident-list .village-card {
+  margin: 0;
+}
+.resident-monogram {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+  border-radius: 50%;
+  color: #fff;
+  background: #725846;
+  font-family: Georgia, serif;
+  font-size: 26px;
+}
+.resident-ivo {
+  background: #3b626c;
+}
+.resident-nell {
+  background: #695581;
+}
+.resident-jun {
+  background: #4c6949;
+}
+.village-dialogue {
+  border-left: 4px solid var(--purple);
+}
+.village-recorded {
+  font-weight: 600;
+}
+.village-story summary {
+  cursor: pointer;
+  padding: 8px 0;
+}
+@media (max-width: 650px) {
+  .village-resident-list {
+    grid-template-columns: 1fr;
+  }
 }
 @media (max-width: 900px) {
   .village-places {

@@ -3,6 +3,7 @@ export type Appearance = "damaged" | "repaired" | "flourishing";
 import { BUILDINGS, buildingPosition, type BuildingId } from "./layout";
 export { BUILDINGS, buildingPosition, type BuildingId } from "./layout";
 import { residentPosition, STREET_TILES } from "./walking";
+import type { NarrativeState } from "../narrative";
 export type Sprite = {
   key: string;
   x: number;
@@ -57,6 +58,7 @@ export function sceneSprites(
   reduced: boolean,
   restored: readonly BuildingId[] = [],
   celebrated = false,
+  narrative?: NarrativeState,
 ): Sprite[] {
   const ground: Sprite[] = [],
     objects: Sprite[] = [];
@@ -94,6 +96,13 @@ export function sceneSprites(
     });
   }
   for (let i = 0; i < 4; i++) {
+    if (
+      i === 3 &&
+      appearance === "current" &&
+      narrative &&
+      !restored.includes("cottage")
+    )
+      continue;
     const at = residentPosition(time, i, reduced);
     const frame = reduced ? 0 : Math.floor(time / 160 + i) % 8;
     objects.push({
@@ -101,6 +110,34 @@ export function sceneSprites(
       ...at,
       scale: 0.62,
       depth: at.y + 1,
+    });
+  }
+  if (
+    appearance === "current" &&
+    narrative?.completed.includes("personal.jun.seeds")
+  ) {
+    const at = buildingPosition("garden");
+    for (const offset of [-18, 4, 24])
+      objects.push({
+        key: "flowers",
+        x: at.x + offset,
+        y: at.y + 5,
+        scale: 0.24,
+        depth: at.y + 5,
+      });
+  }
+  if (
+    appearance === "current" &&
+    narrative?.completed.includes("personal.nell.lens")
+  ) {
+    const at = buildingPosition("cottage");
+    objects.push({
+      key: "glow",
+      x: at.x - 26,
+      y: at.y - 14,
+      scale: 0.3,
+      depth: at.y + 1,
+      opacity: 0.8,
     });
   }
   objects.sort((a, b) => a.depth - b.depth);

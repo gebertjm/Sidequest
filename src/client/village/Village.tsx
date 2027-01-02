@@ -12,6 +12,7 @@ import type { VillageSave } from "./model";
 import { villageSession as session } from "./session";
 import "./village.css";
 import { EconomyPanel } from "./EconomyPanel";
+import { StoryPanel } from "./StoryPanel";
 import { VillageView } from "./view/VillageView";
 
 export default function Village() {
@@ -215,6 +216,7 @@ export default function Village() {
           <VillageView
             restored={save.state.economy.restored}
             celebrated={save.state.economy.celebrated}
+            narrative={save.state.narrative}
           />
           <p className="field-help">
             Restore the village, meet its needs and keep a backup of your
@@ -230,7 +232,32 @@ export default function Village() {
               ),
             )}
           </dl>
+          <nav className="village-actions" aria-label="Village activities">
+            <button
+              className="button secondary"
+              onClick={() =>
+                document.getElementById("resident-title")?.scrollIntoView()
+              }
+            >
+              People and journal
+            </button>
+            <button
+              className="button secondary"
+              onClick={() =>
+                document.getElementById("village-projects")?.scrollIntoView()
+              }
+            >
+              Building projects
+            </button>
+          </nav>
+          <StoryPanel
+            key={`story-${state.token?.generation}`}
+            save={save}
+            disabled={disabled}
+            act={(action) => void session.narrative(action)}
+          />
           <EconomyPanel
+            key={`economy-${state.token?.generation}`}
             save={save}
             disabled={disabled}
             act={(action) => void session.economy(action)}
